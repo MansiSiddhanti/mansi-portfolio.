@@ -12,6 +12,7 @@ import {
   Trash2,
   Hand,
   Fish,
+  MailCheck,
 } from "lucide-react";
 import { GithubIcon } from "./Icons";
 import { projects } from "../data/portfolio";
@@ -27,6 +28,7 @@ const projectIcons: Record<string, ElementType> = {
   Trash2,
   Hand,
   Fish,
+  MailCheck,
   Sparkles,
 };
 

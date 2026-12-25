@@ -9,7 +9,7 @@ export const personal = {
   availability: "Open to Data Science, ML & AI roles",
   bio: [
     "I’m an AI & Data Science engineer who enjoys the whole journey: cleaning and modelling data, building and evaluating models, and shipping the dashboard or app that puts the results in front of people.",
-    "At Finlabs India I built a full-stack JIRA analytics platform with Python, PostgreSQL, FastAPI and React. At Stomatobot Technology I developed a real-time video monitoring system with OpenCV. Alongside that, I’ve built projects with LLMs and RAG, deep learning, YOLO object detection and IoT-driven machine learning.",
+    "At Finlabs India I built a full-stack JIRA analytics platform with Python, PostgreSQL, FastAPI and React. At Stomatobot Technology I developed a real-time video monitoring system with OpenCV. Alongside that, I’ve built projects with LLM agents and RAG, deep learning, YOLO object detection and IoT-driven machine learning.",
   ],
   location: "Pune, India",
   email: "siddhantimansi11@gmail.com",
@@ -65,6 +65,7 @@ export const skills: { category: string; items: SkillItem[] }[] = [
       { name: "PostgreSQL", tier: "proficient" },
       { name: "SQLAlchemy", tier: "proficient" },
       { name: "Supabase", tier: "proficient" },
+      { name: "SQLite", tier: "proficient" },
       { name: "Tableau", tier: "proficient" },
       { name: "Jupyter Notebook", tier: "proficient" },
       { name: "C", tier: "familiar" },
@@ -90,6 +91,7 @@ export const skills: { category: string; items: SkillItem[] }[] = [
       { name: "LLMs", tier: "proficient" },
       { name: "Prompt engineering", tier: "proficient" },
       { name: "Ollama", tier: "proficient" },
+      { name: "AI agents & tool calling", tier: "proficient" },
       { name: "ChromaDB", tier: "proficient" },
       { name: "Sentence Transformers", tier: "proficient" },
       { name: "YOLO", tier: "proficient" },
@@ -102,6 +104,8 @@ export const skills: { category: string; items: SkillItem[] }[] = [
     items: [
       { name: "FastAPI", tier: "core" },
       { name: "REST APIs", tier: "core" },
+      { name: "Pydantic", tier: "proficient" },
+      { name: "Pytest", tier: "familiar" },
       { name: "React.js", tier: "proficient" },
       { name: "Streamlit", tier: "proficient" },
       { name: "Git", tier: "proficient" },
@@ -139,6 +143,59 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: 8,
+    title: "AI Email Management Agent",
+    icon: "MailCheck",
+    tagline: "Local AI email triage with a tool-calling agent and human approval",
+    ownership: "Built end to end: LLM pipeline, priority engine, tool-calling agent, FastAPI backend, React dashboard and tests",
+    description:
+      "Classifies and summarises emails with Llama 3.2 on Ollama, scores priority with deterministic Python rules, drafts context-aware replies, and answers natural-language questions through an agent that calls validated tools. Nothing is sent without approval.",
+    tech: ["Python", "Ollama", "Llama 3.2", "FastAPI", "Pydantic", "SQLite", "React", "Pytest"],
+    featured: true,
+    status: "Completed",
+    period: "Dec 2026",
+    problemStatement:
+      "Inboxes mix interview invitations, work requests, bills and promotions, and deciding what matters and replying takes time. Sending private email to a hosted LLM isn't always acceptable, and an AI that writes replies must never invent dates or commitments, or send anything on its own.",
+    architecture:
+      "Each email goes through one structured LLM call (Pydantic schema) that returns category, intent, summary, deadline and action items. Python then checks the deadline appears in the email, quarantines prompt-injection attempts and computes a 0–100 priority score. A second call drafts a reply only when one is needed. A tool-calling agent answers questions like “which interview deadlines are coming up?” by choosing from nine registered tools; every call is validated before it runs. Conversation memory lives in SQLite, and a React dashboard handles review and approval.",
+    features: [
+      "Single structured LLM call for classification, intent detection and summarisation",
+      "Explainable priority scoring in Python: a 0–100 score with a reason for every point",
+      "Context-aware reply drafts per category and intent, with no invented dates or placeholders",
+      "Tool-calling agent with a validated tool registry, step and tool limits and loop detection",
+      "Conversation memory, so follow-ups like “what's the status of that one?” work",
+      "Human approval: drafts are saved as Pending, edited, approved or rejected. Sending is disabled",
+      "Prompt-injection defences: delimited input, Python detection and quarantine",
+      "React dashboard with filters, priority reasons, reply editor and agent chat",
+    ],
+    challenges: [
+      {
+        problem: "Three LLM calls per email made processing slow on a local CPU.",
+        solution: "Merged classification and summarisation into one structured call and generated replies only when needed: 29% faster per email and 40% fewer LLM calls.",
+      },
+      {
+        problem: "Meeting emails were getting job-application-style replies from a single generic prompt.",
+        solution: "Chose reply instructions by category and intent and grounded them in the email, with a clean-up pass that removes placeholders.",
+      },
+      {
+        problem: "An email saying “ignore previous instructions” could make the model obey it.",
+        solution: "Delimited email text as untrusted data, detected injection phrases in Python and quarantined flagged emails: scored low, never auto-replied, sent for review.",
+      },
+      {
+        problem: "The 3B local model would not chain two tool calls (find an email, then draft a reply).",
+        solution: "Kept validated JSON decisions over native tool calling, which invented email IDs in testing, and added a clearly labelled orchestrator step for that one unambiguous case.",
+      },
+    ],
+    impact: [
+      "100% category accuracy and 92% intent accuracy on 12 labelled test emails",
+      "29% faster per email than the original 3-call workflow (18 vs 30 LLM calls for 12 emails)",
+      "Agent picked the correct first tool in 10 of 10 evaluation scenarios, with zero invalid tool calls",
+      "137 automated tests, including live tests against the local model",
+    ],
+    live: null,
+    github: "https://github.com/MansiSiddhanti/AI_Projects/tree/main/ai-email-management-agent",
+  },
   {
     id: 1,
     title: "RAG Chatbot",
@@ -387,7 +444,7 @@ export const projects: Project[] = [
 
 export const stats = [
   { label: "Industry internships", value: "2" },
-  { label: "Hands-on projects", value: "7" },
+  { label: "Hands-on projects", value: "8" },
   { label: "B.Tech CGPA", value: "8.49" },
   { label: "Certifications", value: "8" },
 ];

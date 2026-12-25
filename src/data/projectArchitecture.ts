@@ -157,6 +157,32 @@ const vehicleMermaid = `graph LR${styles}
     class Detect model;
     class Steer,Forward,Motors ui;`;
 
+// 8. AI Email Management Agent
+const emailAgentMermaid = `graph LR${styles}
+
+    subgraph Pipeline ["1. Email Processing"]
+        Email["Incoming Email<br/>(untrusted)"] --> Analyse["Llama 3.2 via Ollama<br/>Classify + Summarise"]
+        Analyse --> Score["Python Checks &<br/>Priority Score 0–100"]
+        Score --> Draft["Reply Draft<br/>(only if needed)"]
+    end
+
+    subgraph Agent ["2. Tool-calling Agent"]
+        Ask["User Question<br/>(React Chat)"] --> Decide["Llama 3.2<br/>Tool Decision"]
+        Decide --> Tools["Validated Tool Registry<br/>8 read + 1 draft"]
+        Tools --> Decide
+    end
+
+    Score --> DB[("SQLite<br/>Emails + Memory")]
+    Draft --> DB
+    Tools <--> DB
+    DB --> Review["Human Review<br/>Approve / Edit / Reject"]
+
+    class Email,Ask data;
+    class Score,Tools compute;
+    class Analyse,Decide,Draft model;
+    class DB storage;
+    class Review ui;`;
+
 export const projectMermaid: Record<number, string> = {
   1: ragMermaid,
   2: jiraMermaid,
@@ -165,6 +191,7 @@ export const projectMermaid: Record<number, string> = {
   5: garbageMermaid,
   6: gestureMermaid,
   7: vehicleMermaid,
+  8: emailAgentMermaid,
 };
 
 export function getProjectMermaid(projectId: number): string | undefined {
