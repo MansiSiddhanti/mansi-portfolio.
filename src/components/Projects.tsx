@@ -13,12 +13,15 @@ import {
   Hand,
   Fish,
   MailCheck,
+  ScanEye,
+  CloudSun,
 } from "lucide-react";
 import { GithubIcon } from "./Icons";
 import { projects } from "../data/portfolio";
 import type { Project } from "../data/portfolio";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import ProjectModal from "./ProjectModal";
+import Coursework from "./Coursework";
 
 const projectIcons: Record<string, ElementType> = {
   MessageSquareText,
@@ -29,6 +32,8 @@ const projectIcons: Record<string, ElementType> = {
   Hand,
   Fish,
   MailCheck,
+  ScanEye,
+  CloudSun,
   Sparkles,
 };
 
@@ -214,7 +219,7 @@ export default function Projects() {
               </span>
             </h2>
             <p className="text-sm text-gray-500 dark:text-gray-500 mb-12 max-w-3xl">
-              Analytics platforms, machine learning models, generative AI and real-time vision systems. Open any card for the architecture and details.
+              AI agents, analytics platforms, machine learning models and real-time vision systems. Open any card for the architecture and details.
             </p>
 
             {/* Projects */}
@@ -229,6 +234,8 @@ export default function Projects() {
                 />
               ))}
             </div>
+
+            <Coursework inView={inView} />
           </motion.div>
         </div>
       </section>

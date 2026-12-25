@@ -68,6 +68,7 @@ export const skills: { category: string; items: SkillItem[] }[] = [
       { name: "SQLite", tier: "proficient" },
       { name: "Tableau", tier: "proficient" },
       { name: "Jupyter Notebook", tier: "proficient" },
+      { name: "Matplotlib", tier: "proficient" },
       { name: "C", tier: "familiar" },
       { name: "C++", tier: "familiar" },
     ],
@@ -440,11 +441,151 @@ export const projects: Project[] = [
     live: null,
     github: null,
   },
+  {
+    id: 9,
+    title: "OpenCV Image Processing Lab",
+    icon: "ScanEye",
+    tagline: "34 hands-on notebooks covering the core computer vision toolkit",
+    ownership: "Implemented every exercise and captured the outputs",
+    description:
+      "A structured set of OpenCV exercises, from drawing and pixel operations through filtering, morphology, edge detection, Hough transforms, histograms, contours and watershed segmentation.",
+    tech: ["Python", "OpenCV", "NumPy", "Jupyter Notebook", "Image processing"],
+    featured: false,
+    status: "Completed",
+    period: "",
+    problemStatement:
+      "Real-time vision work (like the CCTV monitoring and object detection projects) depends on a solid grasp of classical image processing. This lab builds that foundation one technique at a time.",
+    architecture:
+      "Each notebook isolates one technique: load an image, apply the OpenCV operation with tunable parameters, and compare the input and output. The exercises progress from core operations to filtering and morphology, then to feature detection and analysis, and finally to segmentation.",
+    features: [
+      "Core operations: drawing, text, borders, blending, contrast and brightness, image arithmetic",
+      "Filtering: Gaussian, median and bilateral smoothing, custom kernels with filter2D, image pyramids",
+      "Morphology: erosion, dilation, opening and closing, hit-or-miss, line extraction",
+      "Edges and features: Sobel, Laplacian, Canny, Hough line and circle transforms",
+      "Histograms: calculation, equalisation, comparison and back projection; template matching",
+      "Shape analysis: contours, convex hulls, bounding boxes, rotated rectangles, ellipses, moments, point-polygon tests",
+      "Segmentation: thresholding, inRange colour masks, distance transform with watershed, anisotropic segmentation",
+      "Geometric transforms: remapping, flipping and affine transformations",
+    ],
+    challenges: [
+      {
+        problem: "Many operations are sensitive to parameters such as kernel size, thresholds and Hough accumulator settings.",
+        solution: "Built each exercise around adjustable parameters and compared outputs side by side to see how each one changes the result.",
+      },
+      {
+        problem: "Separating touching objects is not possible with thresholding alone.",
+        solution: "Used a distance transform to find object centres as markers for the watershed algorithm.",
+      },
+    ],
+    impact: [
+      "34 notebooks spanning core operations, filtering, morphology, feature detection and segmentation",
+      "Foundation for the real-time vision projects: CCTV health monitoring, garbage detection, gesture recognition",
+    ],
+    live: null,
+    github: "https://github.com/MansiSiddhanti/Opencv_Assignments",
+  },
+  {
+    id: 10,
+    title: "Agricultural Weather Data Analysis",
+    icon: "CloudSun",
+    tagline: "Exploring NASA POWER weather parameters for smart-farming decisions",
+    ownership: "Built the data pipeline, regression analysis and forecasting module",
+    description:
+      "Pulls a year of daily NASA POWER agro-climate data for Pune, measures how well a linear trend explains each of 13 weather parameters, and adds a module that turns OpenWeatherMap forecasts into daily summaries and 3-day trends.",
+    tech: ["Python", "Pandas", "NumPy", "Scikit-learn", "Matplotlib", "NASA POWER API", "OpenWeatherMap API"],
+    featured: false,
+    status: "Completed",
+    period: "",
+    problemStatement:
+      "Smart-farming features such as weather-aware irrigation need to know which weather signals are stable enough to rely on. This analysis compares agro-climate parameters before they are used in a decision system like FarmBuddy.",
+    architecture:
+      "Daily 2024 data for 13 parameters (temperature, humidity, dew point, precipitation, solar radiation and more) is fetched from the NASA POWER agriculture API, cleaned, gap-filled and smoothed. A linear trend model is fitted per parameter and scored with R², MAE and variance, with parameters ranked and filtered against accuracy thresholds. A second module aggregates 3-hourly OpenWeatherMap forecasts into daily values and extrapolates 3-day trends.",
+    features: [
+      "NASA POWER API ingestion with robust JSON parsing",
+      "Gap filling and rolling-average smoothing with Pandas",
+      "Per-parameter trend regression scored by R², MAE and variance",
+      "Ranking chart comparing all 13 parameters",
+      "OpenWeatherMap forecast aggregation into daily summaries and 3-day trends",
+      "CSV reports for downstream use",
+    ],
+    challenges: [
+      {
+        problem: "The NASA POWER response can arrive in different nested layouts.",
+        solution: "Detected the structure at runtime and built the DataFrame either way, with date parsing and missing-value handling.",
+      },
+      {
+        problem: "Daily weather is seasonal, so a straight-line trend explains it poorly (best R² was 0.46, for humidity).",
+        solution: "Reported the result honestly: no parameter met the 0.85 R² threshold, which points to seasonal or time-series models (for example SARIMA or gradient boosting on lagged features) as the next step.",
+      },
+    ],
+    impact: [
+      "Compared 13 agro-climate parameters over a full year of daily data",
+      "Showed that linear trends are insufficient for daily weather and set out a clear direction for seasonal modelling",
+    ],
+    live: null,
+    github: "https://github.com/MansiSiddhanti/Weather_Forecasting",
+  },
+];
+
+export interface Coursework {
+  title: string;
+  icon: string;
+  languages: string[];
+  summary: string;
+  topics: string[];
+  github: string;
+}
+
+/** Academic lab work, kept separate from projects. */
+export const coursework: Coursework[] = [
+  {
+    title: "Data Structures Lab",
+    icon: "Network",
+    languages: ["Python", "C++"],
+    summary: "Core data structures and algorithms, each applied to a small real-world scenario.",
+    topics: [
+      "Set operations (union, intersection, difference) on student activity groups",
+      "Marks statistics: average, highest and lowest, absentees, most frequent score",
+      "Matrix addition, subtraction, multiplication and transpose",
+      "Searching: iterative and recursive ternary search",
+      "Sorting: insertion, selection, bubble and quick sort with top-five ranking",
+      "Singly and doubly linked lists: club membership, cinema seat booking, binary 1's and 2's complement",
+      "Stacks: palindrome checking and balanced-bracket validation",
+      "Queues: job queue, double-ended queue and circular queue for order processing",
+    ],
+    github: "https://github.com/MansiSiddhanti/Data_Science",
+  },
+  {
+    title: "Object-Oriented Programming Lab",
+    icon: "Boxes",
+    languages: ["C++"],
+    summary: "Generic programming and the C++ Standard Template Library.",
+    topics: [
+      "Function templates: a generic selection sort for any data type",
+      "STL vector with operator overloading: insert, display, search, sort and delete item records",
+      "STL map: state-to-population lookup",
+    ],
+    github: "https://github.com/MansiSiddhanti/OOP",
+  },
+  {
+    title: "Operating Systems Lab",
+    icon: "Cpu",
+    languages: ["Python", "C"],
+    summary: "Process scheduling, synchronisation, memory management and inter-process communication.",
+    topics: [
+      "CPU scheduling: FCFS, SJF, priority and round robin with waiting and turnaround times",
+      "Synchronisation: producer–consumer with semaphores, reader–writer with locks",
+      "Deadlock avoidance with the Banker's algorithm",
+      "Page replacement: FIFO, LRU and optimal",
+      "Process control with execvp() and inter-process communication with pipes",
+    ],
+    github: "https://github.com/MansiSiddhanti/Operating-system",
+  },
 ];
 
 export const stats = [
   { label: "Industry internships", value: "2" },
-  { label: "Hands-on projects", value: "8" },
+  { label: "Hands-on projects", value: "10" },
   { label: "B.Tech CGPA", value: "8.49" },
   { label: "Certifications", value: "8" },
 ];

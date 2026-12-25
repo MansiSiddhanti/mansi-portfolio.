@@ -183,6 +183,59 @@ const emailAgentMermaid = `graph LR${styles}
     class DB storage;
     class Review ui;`;
 
+// 9. OpenCV Image Processing Lab
+const opencvMermaid = `graph TD${styles}
+
+    subgraph Basics ["1. Core Operations & Filtering"]
+        direction LR
+        Img["Input Image"] --> Draw["Drawing, Text,<br/>Borders, Blending"]
+        Draw --> Smooth["Smoothing &<br/>Custom Kernels"]
+        Smooth --> Morph["Erode / Dilate,<br/>Hit-or-Miss"]
+    end
+
+    subgraph Features ["2. Features & Analysis"]
+        direction LR
+        Edges["Sobel, Laplacian,<br/>Canny, Hough"] --> Hist["Histograms &<br/>Template Matching"]
+        Hist --> Shapes["Contours, Hulls,<br/>Moments"]
+    end
+
+    subgraph Segment ["3. Segmentation"]
+        direction LR
+        Seg["Threshold, inRange,<br/>Watershed"] --> Out["Annotated Output"]
+    end
+
+    Basics --> Features --> Segment
+
+    class Img data;
+    class Draw,Smooth,Morph,Seg compute;
+    class Edges,Hist,Shapes model;
+    class Out ui;`;
+
+// 10. Agricultural Weather Data Analysis
+const weatherMermaid = `graph TD${styles}
+
+    subgraph Analysis ["1. Parameter Analysis"]
+        direction LR
+        NASA["NASA POWER API<br/>2024 daily, 13 params"] --> Clean["Pandas: Parse,<br/>Gap-fill, Smooth"]
+        Clean --> Reg["Linear Trend<br/>per Parameter"]
+        Reg --> Metrics["R², MAE,<br/>Variance Ranking"]
+    end
+
+    subgraph Forecast ["2. Forecast Module"]
+        direction LR
+        OWM["OpenWeatherMap<br/>3-hourly Forecast"] --> Daily["Daily Aggregation"]
+        Daily --> Trend["3-Day Trend<br/>Extrapolation"]
+    end
+
+    Analysis -->|"selected parameters"| Forecast
+    Forecast --> Reports["Charts & CSV Reports"]
+
+    class NASA,OWM data;
+    class Clean,Daily compute;
+    class Reg,Trend model;
+    class Metrics storage;
+    class Reports ui;`;
+
 export const projectMermaid: Record<number, string> = {
   1: ragMermaid,
   2: jiraMermaid,
@@ -192,6 +245,8 @@ export const projectMermaid: Record<number, string> = {
   6: gestureMermaid,
   7: vehicleMermaid,
   8: emailAgentMermaid,
+  9: opencvMermaid,
+  10: weatherMermaid,
 };
 
 export function getProjectMermaid(projectId: number): string | undefined {
